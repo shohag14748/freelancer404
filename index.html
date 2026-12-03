@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Page Not Found | Freelancer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pink: #E60278;
+      --pink-dark: #B5025E;
+      --pink-hover: #C40266;
+      --gold: #E1B000;
+      --yellow: #FFD747;
+      --blue: #1772EB;
+      --ink: #1C2434;
+      --muted: #525D73;
+      --bg: #FFFFFF;
+      --border: #E5E7EB;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: 'Roboto', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    header {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-text {
+      font-family: 'Roboto', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-dot {
+      color: var(--pink);
+    }
+
+    /* Main Stage */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px 24px 48px;
+      max-width: 780px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .stage {
+      width: 100%;
+      max-width: 600px;
+      margin-bottom: 14px;
+    }
+
+    .stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    h1 {
+      font-family: 'Roboto', sans-serif;
+      font-size: clamp(1.85rem, 4.5vw, 2.7rem);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-family: 'Roboto', sans-serif;
+      font-size: 1.08rem;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 28px;
+    }
+
+    /* Primary CTA */
+    .cta-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Roboto', sans-serif;
+      background-color: var(--pink);
+      color: #FFFFFF;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 15px 36px;
+      border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(230, 2, 120, 0.25);
+      transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cta-primary:hover {
+      background-color: var(--pink-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(230, 2, 120, 0.32);
+    }
+
+    .cta-primary:focus-visible,
+    .secondary-links a:focus-visible,
+    .brand:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 3px;
+    }
+
+    /* Secondary Links */
+    .secondary-links {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px 26px;
+      width: 100%;
+    }
+
+    .secondary-links a {
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--blue);
+      text-decoration: none;
+      padding: 4px 2px;
+      border-bottom: 1.5px solid transparent;
+      transition: border-color 0.2s ease;
+    }
+
+    .secondary-links a:hover {
+      border-bottom-color: var(--blue);
+    }
+
+    /* SVG Roboto Typography Class */
+    .roboto-digit {
+      font-family: 'Roboto', sans-serif;
+      font-weight: 900;
+    }
+
+    /* =========================================================
+       9-SECOND STORYBOARD (Smooth, continuous, no stalling)
+       0%  - 18%: Sheep looks around; Hero 4 runs in from left
+       18% - 28%: Hero 4 punts 1st eye -> eye arcs smoothly to upper-right & vanishes in a puff!
+       28% - 35%: Hero 4 settles cleanly at Left position (x=196)
+       35% - 48%: Clone 4 duplicates & leaps over sheep to Right position (x=404)
+       48% - 60%: Clone 4 kicks 2nd eye to exact center (x=300) -> morphs into bold Roboto "0"
+       60% - 92%: Unified bold Roboto "404" holds with celebration jump
+       92% - 100%: Clean fade reset
+       ========================================================= */
+
+    .pupils {
+      animation: lookAround 9s ease-in-out infinite;
+    }
+
+    .sheep-body {
+      transform-box: fill-box;
+      transform-origin: 50% 85%;
+      animation: sheepReact 9s ease-in-out infinite;
+    }
+
+    .sheep-tail {
+      transform-box: fill-box;
+      transform-origin: 15% 80%;
+      animation: tailWag 1.2s ease-in-out infinite alternate;
+    }
+
+    .sheep-ear-l {
+      transform-box: fill-box;
+      transform-origin: 90% 35%;
+      animation: earFlopL 9s ease-in-out infinite;
+    }
+
+    .sheep-ear-r {
+      transform-box: fill-box;
+      transform-origin: 10% 35%;
+      animation: earFlopR 9s ease-in-out infinite;
+    }
+
+    /* Eye 1 (Left Eye -> punted in one smooth arc to upper-right & vanishes) */
+    .eye-first {
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+      animation: firstEyeVanish 9s linear infinite;
+    }
+
+    .vanish-puff {
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+      animation: vanishPuffAnim 9s ease-out infinite;
+    }
+
+    /* Eye 2 (Right Eye -> kicked to center x=300, transforms into bold Roboto "0") */
+    .eye-second-mover {
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+      animation: secondEyeSlideCenter 9s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+    }
+
+    .eye-second-face {
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+      animation: eyeFaceFade 9s ease-in-out infinite;
+    }
+
+    .zero-bold-digit {
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+      animation: zeroDigitPop 9s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+    }
+
+    /* Hero 4 (Runs in from left, punts Eye 1, settles at x=196) */
+    .four-hero {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: heroMove 9s ease-in-out infinite;
+    }
+
+    .hero-leg-l {
+      transform-box: fill-box;
+      transform-origin: 50% 0%;
+      animation: heroLegL 9s ease-in-out infinite;
+    }
+
+    .hero-leg-r {
+      transform-box: fill-box;
+      transform-origin: 50% 0%;
+      animation: heroLegR 9s ease-in-out infinite;
+    }
+
+    .hero-arm-l {
+      transform-box: fill-box;
+      transform-origin: 85% 15%;
+      animation: heroArmL 9s ease-in-out infinite;
+    }
+
+    .hero-forearm-l {
+      transform-box: fill-box;
+      transform-origin: 80% 15%;
+      animation: heroForearmL 9s ease-in-out infinite;
+    }
+
+    .hero-arm-r {
+      transform-box: fill-box;
+      transform-origin: 15% 15%;
+      animation: heroArmR 9s ease-in-out infinite;
+    }
+
+    .hero-forearm-r {
+      transform-box: fill-box;
+      transform-origin: 20% 15%;
+      animation: heroForearmR 9s ease-in-out infinite;
+    }
+
+    /* Clone 4 (Duplicates at x=196, leaps to x=404, kicks Eye 2 to center) */
+    .four-clone {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: cloneMove 9s ease-in-out infinite;
+    }
+
+    .clone-leg-l {
+      transform-box: fill-box;
+      transform-origin: 50% 0%;
+      animation: cloneLegL 9s ease-in-out infinite;
+    }
+
+    .clone-leg-r {
+      transform-box: fill-box;
+      transform-origin: 50% 0%;
+      animation: cloneLegR 9s ease-in-out infinite;
+    }
+
+    .clone-arm-l {
+      transform-box: fill-box;
+      transform-origin: 85% 15%;
+      animation: cloneArmL 9s ease-in-out infinite;
+    }
+
+    .clone-forearm-l {
+      transform-box: fill-box;
+      transform-origin: 80% 15%;
+      animation: cloneForearmL 9s ease-in-out infinite;
+    }
+
+    .clone-arm-r {
+      transform-box: fill-box;
+      transform-origin: 15% 15%;
+      animation: cloneArmR 9s ease-in-out infinite;
+    }
+
+    .clone-forearm-r {
+      transform-box: fill-box;
+      transform-origin: 20% 15%;
+      animation: cloneForearmR 9s ease-in-out infinite;
+    }
+
+    /* Impact & Clone Bursts */
+    .burst-kick-1 {
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+      animation: burstOne 9s ease-out infinite;
+    }
+
+    .burst-clone {
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+      animation: burstCloneAnim 9s ease-out infinite;
+    }
+
+    .burst-kick-2 {
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+      animation: burstTwo 9s ease-out infinite;
+    }
+
+    /* ==================== KEYFRAMES ==================== */
+
+    @keyframes lookAround {
+      0%, 100% { transform: translate(0px, 0px); }
+      5% { transform: translate(-6px, 0px); }
+      11% { transform: translate(6px, 0px); }
+      17% { transform: translate(-4px, 0px); }
+      24%, 48% { transform: translate(5px, -3px); }
+      54%, 92% { transform: translate(0px, 0px); }
+    }
+
+    @keyframes tailWag {
+      0% { transform: rotate(-10deg); }
+      100% { transform: rotate(14deg); }
+    }
+
+    @keyframes sheepReact {
+      0%, 20%, 30%, 51%, 62%, 100% { transform: translateY(0px) scale(1, 1); }
+      23% { transform: translateY(4px) scale(1.03, 0.96); }
+      54% { transform: translateY(4px) scale(1.03, 0.96); }
+    }
+
+    @keyframes earFlopL {
+      0%, 20%, 32%, 51%, 63%, 100% { transform: rotate(0deg); }
+      23% { transform: rotate(-16deg); }
+      54% { transform: rotate(-12deg); }
+    }
+
+    @keyframes earFlopR {
+      0%, 20%, 32%, 51%, 63%, 100% { transform: rotate(0deg); }
+      23% { transform: rotate(14deg); }
+      54% { transform: rotate(18deg); }
+    }
+
+    /* Eye 1: Smooth continuous trajectory to upper-right, shrinking and vanishing completely without pausing */
+    @keyframes firstEyeVanish {
+      0%, 21.5% {
+        transform: translate(0px, 0px) rotate(0deg) scale(1);
+        opacity: 1;
+      }
+      24% {
+        transform: translate(85px, -65px) rotate(180deg) scale(0.95);
+        opacity: 1;
+      }
+      27% {
+        transform: translate(185px, -118px) rotate(420deg) scale(0.72);
+        opacity: 0.95;
+      }
+      30% {
+        transform: translate(275px, -155px) rotate(680deg) scale(0.25);
+        opacity: 0;
+      }
+      30.1%, 94% {
+        transform: translate(275px, -155px) rotate(680deg) scale(0);
+        opacity: 0;
+      }
+      97% {
+        transform: translate(0px, -12px) rotate(0deg) scale(0.7);
+        opacity: 0;
+      }
+      100% {
+        transform: translate(0px, 0px) rotate(0deg) scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* Sparkle puff right where Eye 1 vanishes in upper-right */
+    @keyframes vanishPuffAnim {
+      0%, 28.5% { opacity: 0; transform: scale(0.2); }
+      30.5% { opacity: 1; transform: scale(1.2); }
+      34%, 100% { opacity: 0; transform: scale(1.7); }
+    }
+
+    /* Eye 2: Slides 24px left from x=324 to exact center x=300 */
+    @keyframes secondEyeSlideCenter {
+      0%, 52.5% { transform: translate(0px, 0px); }
+      57%, 93% { transform: translate(-24px, 0px); }
+      97%, 100% { transform: translate(0px, 0px); }
+    }
+
+    @keyframes eyeFaceFade {
+      0%, 52.5% { opacity: 1; transform: scale(1); }
+      56%, 93% { opacity: 0; transform: scale(0.4); }
+      97%, 100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes zeroDigitPop {
+      0%, 52.5% { opacity: 0; transform: scale(0.35); }
+      57% { opacity: 1; transform: scale(1.1); }
+      60%, 93% { opacity: 1; transform: scale(1); }
+      97%, 100% { opacity: 0; transform: scale(0.35); }
+    }
+
+    /* Hero 4 movement (base center x=196) */
+    @keyframes heroMove {
+      0% { transform: translate(-155px, 0px) rotate(-3deg); opacity: 1; }
+      4% { transform: translate(-115px, -24px) rotate(4deg); opacity: 1; }
+      8% { transform: translate(-75px, 0px) rotate(-3deg); opacity: 1; }
+      12% { transform: translate(-38px, -24px) rotate(4deg); opacity: 1; }
+      16% { transform: translate(-6px, 0px) rotate(-4deg); opacity: 1; }
+      19.5% { transform: translate(-16px, -6px) rotate(-14deg); opacity: 1; }
+      22.5% { transform: translate(4px, -4px) rotate(12deg); opacity: 1; }
+      27%, 64% { transform: translate(0px, 0px) rotate(0deg); opacity: 1; }
+      68% { transform: translate(0px, -22px) rotate(-4deg); opacity: 1; }
+      72% { transform: translate(0px, 0px) rotate(0deg); opacity: 1; }
+      76% { transform: translate(0px, -16px) rotate(3deg); opacity: 1; }
+      80%, 93% { transform: translate(0px, 0px) rotate(0deg); opacity: 1; }
+      97%, 100% { transform: translate(-155px, 0px) rotate(0deg); opacity: 0; }
+    }
+
+    @keyframes heroLegL {
+      0% { transform: rotate(42deg); }
+      4% { transform: rotate(-42deg); }
+      8% { transform: rotate(42deg); }
+      12% { transform: rotate(-42deg); }
+      16%, 27%, 64%, 72%, 80%, 100% { transform: rotate(0deg); }
+      68% { transform: rotate(-18deg); }
+      76% { transform: rotate(-14deg); }
+    }
+
+    @keyframes heroLegR {
+      0% { transform: rotate(-42deg); }
+      4% { transform: rotate(42deg); }
+      8% { transform: rotate(-42deg); }
+      12% { transform: rotate(42deg); }
+      16% { transform: rotate(0deg); }
+      19.5% { transform: rotate(46deg); }
+      22.5% { transform: rotate(-64deg); }
+      27%, 64%, 72%, 80%, 100% { transform: rotate(0deg); }
+      68% { transform: rotate(18deg); }
+      76% { transform: rotate(14deg); }
+    }
+
+    /* Realistic opposite arm swing + wind-up balance + celebration */
+    @keyframes heroArmL {
+      0% { transform: rotate(-38deg); }
+      4% { transform: rotate(36deg); }
+      8% { transform: rotate(-38deg); }
+      12% { transform: rotate(36deg); }
+      16% { transform: rotate(8deg); }
+      19.5% { transform: rotate(44deg); }
+      22.5% { transform: rotate(-36deg); }
+      27%, 64% { transform: rotate(10deg); }
+      68% { transform: rotate(78deg); }
+      72% { transform: rotate(10deg); }
+      76% { transform: rotate(72deg); }
+      80%, 100% { transform: rotate(10deg); }
+    }
+
+    @keyframes heroForearmL {
+      0%, 8% { transform: rotate(32deg); }
+      4%, 12% { transform: rotate(14deg); }
+      19.5% { transform: rotate(22deg); }
+      22.5% { transform: rotate(38deg); }
+      27%, 64% { transform: rotate(14deg); }
+      68%, 76% { transform: rotate(30deg); }
+      72%, 80%, 100% { transform: rotate(14deg); }
+    }
+
+    @keyframes heroArmR {
+      0% { transform: rotate(36deg); }
+      4% { transform: rotate(-38deg); }
+      8% { transform: rotate(36deg); }
+      12% { transform: rotate(-38deg); }
+      16% { transform: rotate(-8deg); }
+      19.5% { transform: rotate(-48deg); }
+      22.5% { transform: rotate(42deg); }
+      27%, 64% { transform: rotate(-10deg); }
+      68% { transform: rotate(-78deg); }
+      72% { transform: rotate(-10deg); }
+      76% { transform: rotate(-72deg); }
+      80%, 100% { transform: rotate(-10deg); }
+    }
+
+    @keyframes heroForearmR {
+      0%, 8% { transform: rotate(-14deg); }
+      4%, 12% { transform: rotate(-32deg); }
+      19.5% { transform: rotate(-18deg); }
+      22.5% { transform: rotate(-40deg); }
+      27%, 64% { transform: rotate(-14deg); }
+      68%, 76% { transform: rotate(-30deg); }
+      72%, 80%, 100% { transform: rotate(-14deg); }
+    }
+
+    /* Clone 4 movement (base center x=404; starts at hero x=196 -> translateX(-208px)) */
+    @keyframes cloneMove {
+      0%, 34% {
+        transform: translate(-208px, 0px) scale(0.2);
+        opacity: 0;
+      }
+      37% {
+        transform: translate(-192px, -14px) scale(1.1);
+        opacity: 1;
+      }
+      43% {
+        transform: translate(-96px, -68px) rotate(12deg) scale(1);
+        opacity: 1;
+      }
+      48% {
+        transform: translate(4px, 0px) rotate(-4deg) scale(1);
+        opacity: 1;
+      }
+      50.5% {
+        transform: translate(16px, -6px) rotate(14deg);
+        opacity: 1;
+      }
+      53.5% {
+        transform: translate(-6px, -4px) rotate(-14deg);
+        opacity: 1;
+      }
+      58%, 64% {
+        transform: translate(0px, 0px) rotate(0deg);
+        opacity: 1;
+      }
+      68% {
+        transform: translate(0px, -22px) rotate(4deg);
+        opacity: 1;
+      }
+      72% {
+        transform: translate(0px, 0px) rotate(0deg);
+        opacity: 1;
+      }
+      76% {
+        transform: translate(0px, -16px) rotate(-3deg);
+        opacity: 1;
+      }
+      80%, 93% {
+        transform: translate(0px, 0px) rotate(0deg);
+        opacity: 1;
+      }
+      97%, 100% {
+        transform: translate(0px, 0px) scale(0.3);
+        opacity: 0;
+      }
+    }
+
+    @keyframes cloneLegL {
+      0%, 37%, 48% { transform: rotate(0deg); }
+      43% { transform: rotate(-34deg); }
+      50.5% { transform: rotate(-46deg); }
+      53.5% { transform: rotate(62deg); }
+      58%, 64%, 72%, 80%, 100% { transform: rotate(0deg); }
+      68% { transform: rotate(-18deg); }
+      76% { transform: rotate(-14deg); }
+    }
+
+    @keyframes cloneLegR {
+      0%, 37%, 48% { transform: rotate(0deg); }
+      43% { transform: rotate(38deg); }
+      50.5%, 53.5%, 58%, 64%, 72%, 80%, 100% { transform: rotate(0deg); }
+      68% { transform: rotate(18deg); }
+      76% { transform: rotate(14deg); }
+    }
+
+    @keyframes cloneArmL {
+      0%, 37% { transform: rotate(10deg); }
+      43% { transform: rotate(56deg); }
+      48% { transform: rotate(10deg); }
+      50.5% { transform: rotate(48deg); }
+      53.5% { transform: rotate(-42deg); }
+      58%, 64% { transform: rotate(10deg); }
+      68% { transform: rotate(78deg); }
+      72% { transform: rotate(10deg); }
+      76% { transform: rotate(72deg); }
+      80%, 100% { transform: rotate(10deg); }
+    }
+
+    @keyframes cloneForearmL {
+      0%, 37% { transform: rotate(14deg); }
+      43% { transform: rotate(28deg); }
+      50.5% { transform: rotate(18deg); }
+      53.5% { transform: rotate(38deg); }
+      58%, 64% { transform: rotate(14deg); }
+      68%, 76% { transform: rotate(30deg); }
+      72%, 80%, 100% { transform: rotate(14deg); }
+    }
+
+    @keyframes cloneArmR {
+      0%, 37% { transform: rotate(-10deg); }
+      43% { transform: rotate(-56deg); }
+      48% { transform: rotate(-10deg); }
+      50.5% { transform: rotate(-46deg); }
+      53.5% { transform: rotate(36deg); }
+      58%, 64% { transform: rotate(-10deg); }
+      68% { transform: rotate(-78deg); }
+      72% { transform: rotate(-10deg); }
+      76% { transform: rotate(-72deg); }
+      80%, 100% { transform: rotate(-10deg); }
+    }
+
+    @keyframes cloneForearmR {
+      0%, 37% { transform: rotate(-14deg); }
+      43% { transform: rotate(-28deg); }
+      50.5% { transform: rotate(-20deg); }
+      53.5% { transform: rotate(-36deg); }
+      58%, 64% { transform: rotate(-14deg); }
+      68%, 76% { transform: rotate(-30deg); }
+      72%, 80%, 100% { transform: rotate(-14deg); }
+    }
+
+    /* Impact & Clone Bursts */
+    @keyframes burstOne {
+      0%, 21% { opacity: 0; transform: scale(0.3); }
+      23% { opacity: 1; transform: scale(1.25); }
+      28%, 100% { opacity: 0; transform: scale(1.7); }
+    }
+
+    @keyframes burstCloneAnim {
+      0%, 34.5% { opacity: 0; transform: scale(0.3); }
+      37% { opacity: 1; transform: scale(1.3); }
+      42%, 100% { opacity: 0; transform: scale(1.8); }
+    }
+
+    @keyframes burstTwo {
+      0%, 52.5% { opacity: 0; transform: scale(0.3); }
+      55% { opacity: 1; transform: scale(1.3); }
+      60%, 100% { opacity: 0; transform: scale(1.8); }
+    }
+
+    /* =========================================================
+       STILL FALLBACK (When user prefers reduced motion)
+       ========================================================= */
+    @media (prefers-reduced-motion: reduce) {
+      .pupils, .sheep-body, .sheep-tail, .sheep-ear-l, .sheep-ear-r,
+      .eye-first, .vanish-puff, .eye-second-mover, .eye-second-face, .zero-bold-digit,
+      .four-hero, .hero-leg-l, .hero-leg-r, .hero-arm-l, .hero-forearm-l, .hero-arm-r, .hero-forearm-r,
+      .four-clone, .clone-leg-l, .clone-leg-r, .clone-arm-l, .clone-forearm-l, .clone-arm-r, .clone-forearm-r,
+      .burst-kick-1, .burst-clone, .burst-kick-2 {
+        animation: none !important;
+      }
+
+      .eye-first, .eye-second-face, .vanish-puff, .burst-kick-1, .burst-clone, .burst-kick-2 {
+        opacity: 0 !important;
+      }
+
+      .eye-second-mover {
+        transform: translate(-24px, 0px);
+      }
+
+      .zero-bold-digit {
+        opacity: 1 !important;
+        transform: scale(1);
+      }
+
+      .four-hero, .four-clone {
+        opacity: 1 !important;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header with Freelancer Brand Mark -->
+  <header>
+    <a href="/" class="brand" aria-label="Freelancer Home">
+      <svg width="34" height="28" viewBox="0 0 34 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <polygon points="2,4 14,11 9,15" fill="#1772EB" />
+        <polygon points="14,11 26,3 20,14" fill="#E60278" />
+        <polygon points="9,15 20,14 14,25" fill="#FFD747" />
+        <polygon points="20,14 32,12 24,18" fill="#E1B000" />
+      </svg>
+      <span class="brand-text">freelancer<span class="brand-dot">.</span></span>
+    </a>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <div class="stage">
+      <svg viewBox="0 0 600 295" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cartoon sheep whose left eye is kicked away and vanishes, while a cloned pink 4 kicks the second eye into the center where it transforms into a bold Roboto 0 to form 404">
+        <defs>
+          <radialGradient id="woolShade" cx="50%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#FFFFFF" />
+            <stop offset="72%" stop-color="#F6F4EE" />
+            <stop offset="100%" stop-color="#E4DFD3" />
+          </radialGradient>
+          <linearGradient id="skinTone" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#F9E3C2" />
+            <stop offset="100%" stop-color="#E6C697" />
+          </linearGradient>
+          <radialGradient id="irisGrad" cx="45%" cy="40%" r="55%">
+            <stop offset="0%" stop-color="#A15C2F" />
+            <stop offset="100%" stop-color="#4A2511" />
+          </radialGradient>
+        </defs>
+
+        <!-- Ground Shadow -->
+        <ellipse cx="300" cy="272" rx="185" ry="11" fill="#E2E8F0" />
+
+        <!-- ==================== CUTE STORYBOOK SHEEP (Centered at x=300) ==================== -->
+        <g class="sheep-body">
+          <!-- Back Legs -->
+          <g>
+            <path d="M266 226 L263 256 L278 256 L281 226 Z" fill="#DFBD8C" stroke="#2D241E" stroke-width="2.5" stroke-linejoin="round" />
+            <path d="M262 252 Q270 250 279 252 L278 263 Q270 266 262 263 Z" fill="#3B4254" stroke="#2D241E" stroke-width="2.5" stroke-linejoin="round" />
+
+            <path d="M322 226 L325 256 L340 256 L337 226 Z" fill="#DFBD8C" stroke="#2D241E" stroke-width="2.5" stroke-linejoin="round" />
+            <path d="M324 252 Q332 250 341 252 L340 263 Q332 266 324 263 Z" fill="#3B4254" stroke="#2D241E" stroke-width="2.5" stroke-linejoin="round" />
+          </g>
+
+          <!-- Wagging Tail -->
+          <g class="sheep-tail">
+            <path d="M366 184 C394 176, 404 196, 386 208 C378 213, 368 208, 364 202 Z" fill="url(#skinTone)" stroke="#2D241E" stroke-width="2.5" stroke-linejoin="round" />
+          </g>
+
+          <!-- Fluffy Wool Body -->
+          <path d="M236 168
+                   C216 166, 208 186, 220 202
+                   C212 216, 224 234, 244 232
+                   C254 244, 276 244, 288 234
+                   C302 246, 326 244, 336 232
+                   C356 236, 372 220, 366 204
+                   C380 190, 372 168, 352 166 Z"
+                fill="url(#woolShade)" stroke="#2D241E" stroke-width="2.8" stroke-linejoin="round" />
+
+          <!-- Front Legs -->
+          <g>
+            <path d="M276 230 L274 260 L290 260 L292 230 Z" fill="url(#skinTone)" stroke="#2D241E" stroke-width="2.5" stroke-linejoin="round" />
+            <path d="M273 256 Q282 254 291 256 L290 268 Q282 271 273 268 Z" fill="#3B4254" stroke="#2D241E" stroke-width="2.5" stroke-linejoin="round" />
+
+            <path d="M308 230 L310 260 L326 260 L324 230 Z" fill="url(#skinTone)" stroke="#2D241E" stroke-width="2.5" stroke-linejoin="round" />
+            <path d="M309 256 Q318 254 327 256 L326 268 Q318 271 309 268 Z" fill="#3B4254" stroke="#2D241E" stroke-width="2.5" stroke-linejoin="round" />
+          </g>
+
+          <!-- Floppy Ears -->
+          <g class="sheep-ear-l">
+            <path d="M242 104 C210 96, 186 112, 192 126 C198 138, 224 134, 244 122 Z" fill="url(#skinTone)" stroke="#2D241E" stroke-width="2.6" stroke-linejoin="round" />
+            <path d="M236 110 C216 106, 200 115, 204 122 C208 128, 224 125, 238 118 Z" fill="#F48FB1" />
+          </g>
+
+          <g class="sheep-ear-r">
+            <path d="M358 104 C390 96, 414 112, 408 126 C402 138, 376 134, 356 122 Z" fill="url(#skinTone)" stroke="#2D241E" stroke-width="2.6" stroke-linejoin="round" />
+            <path d="M364 110 C384 106, 400 115, 396 122 C392 128, 376 125, 362 118 Z" fill="#F48FB1" />
+          </g>
+
+          <!-- Sheep Face -->
+          <ellipse cx="300" cy="136" rx="64" ry="56" fill="url(#skinTone)" stroke="#2D241E" stroke-width="2.8" />
+
+          <!-- Rosy Cheeks -->
+          <ellipse cx="256" cy="152" rx="10" ry="6" fill="#F472B6" fill-opacity="0.35" />
+          <ellipse cx="344" cy="152" rx="10" ry="6" fill="#F472B6" fill-opacity="0.35" />
+
+          <!-- Fluffy Wool Hair Crown -->
+          <path d="M236 108
+                   C224 94, 234 74, 252 74
+                   C258 56, 282 50, 300 60
+                   C318 50, 342 56, 348 74
+                   C366 74, 376 94, 364 108
+                   C356 116, 342 114, 334 106
+                   C322 114, 308 112, 300 104
+                   C292 112, 278 114, 266 106
+                   C258 114, 244 116, 236 108 Z"
+                fill="url(#woolShade)" stroke="#2D241E" stroke-width="2.8" stroke-linejoin="round" />
+
+          <!-- Eyebrows -->
+          <path d="M266 106 Q276 101 286 106" stroke="#4A3B32" stroke-width="3.2" stroke-linecap="round" fill="none" />
+          <path d="M314 106 Q324 101 334 106" stroke="#4A3B32" stroke-width="3.2" stroke-linecap="round" fill="none" />
+
+          <!-- Nose & Smile -->
+          <ellipse cx="300" cy="164" rx="9" ry="5.5" fill="#703B5E" stroke="#2D241E" stroke-width="2" />
+          <path d="M300 170 V175 M286 174 Q293 181 300 175 Q307 181 314 174" stroke="#2D241E" stroke-width="2.5" stroke-linecap="round" fill="none" />
+
+          <!-- EYE 1 (Left Eye at x=276, y=132 -> kicked to upper-right & vanishes!) -->
+          <g class="eye-first">
+            <path d="M254 124 L247 120 M256 119 L250 114" stroke="#2D241E" stroke-width="2.3" stroke-linecap="round" />
+            <circle cx="276" cy="132" r="21" fill="#FFFFFF" stroke="#2D241E" stroke-width="2.6" />
+            <g class="pupils">
+              <circle cx="277" cy="132" r="13" fill="url(#irisGrad)" />
+              <circle cx="277" cy="132" r="7.5" fill="#111827" />
+              <circle cx="272" cy="127" r="4" fill="#FFFFFF" />
+              <circle cx="282" cy="136" r="1.8" fill="#FFFFFF" />
+            </g>
+          </g>
+
+          <!-- EYE 2 (Right Eye at x=324, y=132 -> kicked to center x=300 & turns into Roboto "0") -->
+          <g class="eye-second-mover">
+            <!-- Original Eye Appearance -->
+            <g class="eye-second-face">
+              <path d="M346 124 L353 120 M344 119 L350 114" stroke="#2D241E" stroke-width="2.3" stroke-linecap="round" />
+              <circle cx="324" cy="132" r="21" fill="#FFFFFF" stroke="#2D241E" stroke-width="2.6" />
+              <g class="pupils">
+                <circle cx="323" cy="132" r="13" fill="url(#irisGrad)" />
+                <circle cx="323" cy="132" r="7.5" fill="#111827" />
+                <circle cx="318" cy="127" r="4" fill="#FFFFFF" />
+                <circle cx="328" cy="136" r="1.8" fill="#FFFFFF" />
+              </g>
+            </g>
+
+            <!-- Transformed Bold Roboto "0" (Exact same font, size & height as the 4s!) -->
+            <g class="zero-bold-digit">
+              <text x="324" y="182" text-anchor="middle" class="roboto-digit" font-size="112" fill="#E60278" stroke="#FFFFFF" stroke-width="6" paint-order="stroke fill">0</text>
+            </g>
+          </g>
+        </g>
+
+        <!-- ==================== SPARKLE & IMPACT BURSTS ==================== -->
+        <!-- Kick 1 Impact -->
+        <g class="burst-kick-1">
+          <circle cx="276" cy="132" r="24" stroke="#FFD747" stroke-width="4" stroke-dasharray="8 8" />
+          <line x1="276" y1="98" x2="276" y2="84" stroke="#FFD747" stroke-width="4" stroke-linecap="round" />
+          <line x1="302" y1="112" x2="314" y2="102" stroke="#E1B000" stroke-width="4" stroke-linecap="round" />
+        </g>
+
+        <!-- Vanish Puff in Upper-Right where Eye 1 disappears -->
+        <g class="vanish-puff">
+          <path d="M550 12 L554 22 L564 26 L554 30 L550 40 L546 30 L536 26 L546 22 Z" fill="#FFD747" />
+          <circle cx="534" cy="14" r="3" fill="#E60278" />
+          <circle cx="566" cy="38" r="3" fill="#1772EB" />
+          <circle cx="564" cy="12" r="2.5" fill="#E1B000" />
+        </g>
+
+        <!-- Duplicate Pop Sparkle -->
+        <g class="burst-clone">
+          <path d="M196 58 L201 70 L213 75 L201 80 L196 92 L191 80 L179 75 L191 70 Z" fill="#FFD747" />
+          <circle cx="170" cy="66" r="4" fill="#1772EB" />
+          <circle cx="222" cy="66" r="4" fill="#E60278" />
+        </g>
+
+        <!-- Kick 2 Bold Roboto Transformation Sparkle -->
+        <g class="burst-kick-2">
+          <circle cx="300" cy="142" r="34" stroke="#E60278" stroke-width="4" stroke-dasharray="10 8" />
+          <line x1="300" y1="96" x2="300" y2="80" stroke="#E60278" stroke-width="4" stroke-linecap="round" />
+          <line x1="264" y1="116" x2="250" y2="106" stroke="#FFD747" stroke-width="4" stroke-linecap="round" />
+          <line x1="336" y1="116" x2="350" y2="106" stroke="#FFD747" stroke-width="4" stroke-linecap="round" />
+        </g>
+
+        <!-- ==================== CHARACTER 1: HERO ROBOTO "4" (Centered at x=196) ==================== -->
+        <g class="four-hero">
+          <!-- Ground Shadow -->
+          <ellipse cx="196" cy="240" rx="28" ry="6" fill="#CBD5E1" />
+
+          <!-- Left Leg -->
+          <g class="hero-leg-l">
+            <path d="M185 182 L185 222" stroke="#1E293B" stroke-width="6.5" stroke-linecap="round" />
+            <path d="M173 224 C173 216, 193 216, 193 224 L193 230 L171 230 Z" fill="#1772EB" />
+            <rect x="171" y="229" width="22" height="4.5" rx="2" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5" />
+          </g>
+
+          <!-- Right Leg -->
+          <g class="hero-leg-r">
+            <path d="M207 182 L207 222" stroke="#1E293B" stroke-width="6.5" stroke-linecap="round" />
+            <path d="M199 224 C199 216, 219 216, 219 224 L221 230 L199 230 Z" fill="#1772EB" />
+            <rect x="199" y="229" width="22" height="4.5" rx="2" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5" />
+          </g>
+
+          <!-- Left Articulated Arm -->
+          <g class="hero-arm-l">
+            <path d="M168 140 L152 156" stroke="#1E293B" stroke-width="5.5" stroke-linecap="round" />
+            <g class="hero-forearm-l">
+              <path d="M152 156 L140 144" stroke="#1E293B" stroke-width="5.5" stroke-linecap="round" />
+              <circle cx="138" cy="142" r="7.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.2" />
+            </g>
+          </g>
+
+          <!-- Right Articulated Arm -->
+          <g class="hero-arm-r">
+            <path d="M224 140 L240 156" stroke="#1E293B" stroke-width="5.5" stroke-linecap="round" />
+            <g class="hero-forearm-r">
+              <path d="M240 156 L252 144" stroke="#1E293B" stroke-width="5.5" stroke-linecap="round" />
+              <circle cx="254" cy="142" r="7.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.2" />
+            </g>
+          </g>
+
+          <!-- Crisp Roboto "4" Body (Exact match with Roboto "0" and Clone "4") -->
+          <text x="196" y="182" text-anchor="middle" class="roboto-digit" font-size="112" fill="#E60278" stroke="#FFFFFF" stroke-width="6" paint-order="stroke fill">4</text>
+        </g>
+
+        <!-- ==================== CHARACTER 2: CLONED ROBOTO "4" (Centered at x=404) ==================== -->
+        <g class="four-clone">
+          <!-- Ground Shadow -->
+          <ellipse cx="404" cy="240" rx="28" ry="6" fill="#CBD5E1" />
+
+          <!-- Left Leg -->
+          <g class="clone-leg-l">
+            <path d="M393 182 L393 222" stroke="#1E293B" stroke-width="6.5" stroke-linecap="round" />
+            <path d="M381 224 C381 216, 401 216, 401 224 L401 230 L379 230 Z" fill="#FFD747" stroke="#E1B000" stroke-width="1.5" />
+            <rect x="379" y="229" width="22" height="4.5" rx="2" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5" />
+          </g>
+
+          <!-- Right Leg -->
+          <g class="clone-leg-r">
+            <path d="M415 182 L415 222" stroke="#1E293B" stroke-width="6.5" stroke-linecap="round" />
+            <path d="M407 224 C407 216, 427 216, 427 224 L429 230 L407 230 Z" fill="#FFD747" stroke="#E1B000" stroke-width="1.5" />
+            <rect x="407" y="229" width="22" height="4.5" rx="2" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5" />
+          </g>
+
+          <!-- Left Articulated Arm -->
+          <g class="clone-arm-l">
+            <path d="M376 140 L360 156" stroke="#1E293B" stroke-width="5.5" stroke-linecap="round" />
+            <g class="clone-forearm-l">
+              <path d="M360 156 L348 144" stroke="#1E293B" stroke-width="5.5" stroke-linecap="round" />
+              <circle cx="346" cy="142" r="7.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.2" />
+            </g>
+          </g>
+
+          <!-- Right Articulated Arm -->
+          <g class="clone-arm-r">
+            <path d="M432 140 L448 156" stroke="#1E293B" stroke-width="5.5" stroke-linecap="round" />
+            <g class="clone-forearm-r">
+              <path d="M448 156 L460 144" stroke="#1E293B" stroke-width="5.5" stroke-linecap="round" />
+              <circle cx="462" cy="142" r="7.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.2" />
+            </g>
+          </g>
+
+          <!-- Crisp Roboto "4" Body -->
+          <text x="404" y="182" text-anchor="middle" class="roboto-digit" font-size="112" fill="#E60278" stroke="#FFFFFF" stroke-width="6" paint-order="stroke fill">4</text>
+        </g>
+
+      </svg>
+    </div>
+
+    <h1>We looked everywhere—well, with one eye at least.</h1>
+    <p class="subtitle">
+      The page you’re looking for wandered off, and a couple of rogue numbers took over the spot. Need someone to build what was supposed to be here?
+    </p>
+
+    <a href="/post-project" class="cta-primary">
+      Post a Project
+    </a>
+
+    <nav class="secondary-links" aria-label="Secondary navigation">
+      <a href="/how-it-works">How Freelancer Works</a>
+      <a href="/support">Get Support</a>
+      <a href="/">Go Home</a>
+    </nav>
+  </main>
+
+</body>
+</html>
